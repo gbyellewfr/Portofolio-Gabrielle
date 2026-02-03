@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyPortfolio</title>
+    <link rel="shorcut icon"
+    href="/img/icon folder.jpg"
+    type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lora', serif;
+            background: #f5f1e8;
+            color: #3e2723;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid #d7ccc8;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #5d4037;
+            animation: slideInDown 0.8s ease-out;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links li {
+            animation: slideInDown 0.8s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .nav-links li:nth-child(1) { animation-delay: 0.1s; }
+        .nav-links li:nth-child(2) { animation-delay: 0.2s; }
+        .nav-links li:nth-child(3) { animation-delay: 0.3s; }
+        .nav-links li:nth-child(4) { animation-delay: 0.4s; }
+        .nav-links li:nth-child(5) { animation-delay: 0.5s; }
+
+        .nav-links a {
+            color: #5d4037;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #8d6e63;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #8d6e63;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* ANIMASI KEYFRAMES */
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes scaleUp {
+            from {
+                transform: scale(0.95);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        /* Sections */
+        section {
+            min-height: 100vh;
+            padding: 8rem 5% 4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .section-container {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        /* Home Section */
+        #home {
+            background: linear-gradient(135deg, #f5f1e8 0%, #fff 50%, #f5f1e8 100%);
+        }
+
+        .home-content {
+            text-align: center;
+        }
+
+        .home-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 700;
+            color: #3e2723;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            opacity: 0;
+            animation: slideInUp 1s ease-out 0.2s forwards;
+        }
+
+        .home-subtitle {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            color: #6d4c41;
+            margin-bottom: 2rem;
+            font-style: italic;
+            opacity: 0;
+            animation: slideInUp 1s ease-out 0.4s forwards;
+        }
+
+        .home-photo {
+            width: 250px;
+            height: 250px;
+            margin: 3rem auto;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #d7ccc8, #bcaaa4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            border: 5px solid #fff;
+            box-shadow: 0 10px 30px rgba(62, 39, 35, 0.15);
+            opacity: 0;
+            animation: zoomIn 1s ease-out 0.6s forwards;
+            transition: transform 0.3s ease;
+        }
+
+        .home-photo:hover {
+            transform: scale(1.05);
+        }
+
+        .home-description {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #5d4037;
+            max-width: 700px;
+            margin: 0 auto 1.5rem;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 0.8s forwards;
+        }
+
+        .home-photo img {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        /* About Section */
+        #about {
+            background: #fff;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            color: #3e2723;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 1rem;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease-out;
+        }
+
+        .section-title.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 2px;
+            background: #8d6e63;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 3rem;
+            margin-top: 3rem;
+            align-items: flex-start;
+        }
+
+        .about-image {
+            width: 100%;
+            max-width: 300px;
+            height: 350px;
+            background: linear-gradient(135deg, #d7ccc8, #bcaaa4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            border: 8px solid #fff;
+            box-shadow: 0 10px 30px rgba(62, 39, 35, 0.15);
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.8s ease-out;
+        }
+
+        .about-image.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .about-image:hover {
+            transform: translateY(-10px);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: #5d4037;
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.8s ease-out;
+        }
+
+        .about-text.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        .skills-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: #3e2723;
+            margin: 2rem 0 1rem;
+        }
+
+        .skills-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .skills-list li {
+            padding: 0.8rem 1.2rem;
+            background: #f5f1e8;
+            border-left: 3px solid #8d6e63;
+            color: #5d4037;
+            opacity: 0;
+            transform: translateX(30px);
+            transition: all 0.6s ease-out;
+        }
+
+        .skills-list li.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .skills-list li:hover {
+            background: #8d6e63;
+            color: #fff;
+            transform: translateX(10px);
+        }
+
+        /* Projects Section */
+        #projects {
+            background: #f5f1e8;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .project-card {
+            background: #fff;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(62, 39, 35, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            opacity: 0;
+            transform: scale(0.8) translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+
+        .project-card.visible {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        .project-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(62, 39, 35, 0.2);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #d7ccc8, #bcaaa4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.3);
+            animation: shimmer 2s infinite;
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+            display: block;
+        }
+
+        .project-card:nth-child(2) .project-image img {
+            transform: scale(1.2);
+        }
+
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .project-content {
+            padding: 2rem;
+        }
+
+        .project-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: #3e2723;
+            margin-bottom: 1rem;
+        }
+
+        .project-desc {
+            color: #5d4037;
+            line-height: 1.7;
+        }
+
+        /* Contact Section */
+        #contact {
+            background: #fff;
+        }
+
+        .contact-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+
+        .contact-item {
+            font-size: 1.3rem;
+            color: #5d4037;
+            padding: 1.2rem 2rem;
+            background: #f5f1e8;
+            border-left: 3px solid #8d6e63;
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: all 0.6s ease-out;
+        }
+
+        .contact-item.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .contact-item:hover {
+            background: #8d6e63;
+            color: #fff;
+            transform: translateX(10px);
+        }
+
+        .contact-icon {
+            width: 30px;
+            height: 30px;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            width: 70px;
+            height: 70px;
+            background: #f5f1e8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 2rem;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            opacity: 0;
+            transform: scale(0.5);
+            transition: all 0.6s ease-out;
+        }
+
+        .social-link.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .social-link:hover {
+            background: #8d6e63;
+            transform: translateY(-8px) scale(1.1);
+            border-color: #8d6e63;
+        }
+
+        /* CV Section */
+        #cv {
+            background: #f5f1e8;
+        }
+
+        .cv-section {
+            margin: 3rem 0;
+            padding: 2.5rem;
+            background: #fff;
+            box-shadow: 0 5px 20px rgba(62, 39, 35, 0.08);
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease-out;
+        }
+
+        .cv-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .cv-section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #3e2723;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #d7ccc8;
+        }
+
+        .cv-item {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            border-left: 3px solid #8d6e63;
+            background: #f5f1e8;
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: all 0.6s ease-out;
+        }
+
+        .cv-item.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .cv-item:hover {
+            background: #e0d7d3;
+            transform: translateX(10px);
+        }
+
+        .cv-item-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: #3e2723;
+            margin-bottom: 0.5rem;
+        }
+
+        .cv-item-subtitle {
+            color: #6d4c41;
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .cv-item-desc {
+            color: #5d4037;
+            line-height: 1.7;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav {
+                flex-direction: column;
+                padding: 1rem;
+            }
+
+            .nav-links {
+                gap: 1.5rem;
+                margin-top: 1rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                margin: 0 auto;
+            }
+
+            .skills-list {
+                grid-template-columns: 1fr;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 6rem 5% 3rem;
+            }
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Observer untuk animasi scroll */
+        .scroll-animate {
+            opacity: 0;
+        }
+
+        .scroll-animate.animate {
+            animation: slideInUp 0.8s ease-out forwards;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="logo">Portfolio</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#cv">CV</a></li>
+        </ul>
+    </nav>
+
+    <!-- HOME SECTION -->
+    <section id="home">
+        <div class="section-container">
+            <div class="home-content">
+                <h1 class="home-title">Gabrielle Wahyu</h1>
+                <p class="home-subtitle">Student of SMK Telkom Malang</p>
+                
+                <div class="home-photo">
+                    <img src="img/pfpalmetcamera.jpeg" alt="Foto Gabrielle">
+                </div>
+                
+                <p class="home-description">
+                    Hello, Ell here-!! 
+                </p>
+                <p class="home-description">
+                 I enjoy exploring new ideas, improving my skills through real experiences, and turning curiosity into meaningful work. This portfolio represents my interests, abilities, and motivation to keep growing and learning.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+        <div class="section-container">
+            <h2 class="section-title">About Me</h2>
+            
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="img/gby selfie.jpeg" alt="Foto Gabrielle">
+                </div>
+
+                
+                    <div class="about-text">
+                        <p>
+                           Hi, I'm Gabrielle Wahyu, a student of SMK Telkom Malang with a growing interest in technology and creative design. I enjoy exploring how ideas can be turned into visual and digital forms, whether through simple websites, layouts, or creative content.
+                        </p>
+                        <p>
+                           I began learning basic web development using HTML, CSS, and simple JavaScript, and I also explore design tools like Canva and Figma. Alongside this, I'm starting to learn cybersecurity at a beginner level as part of my interest in technology. Even though I'm still at the beginner stage, I enjoy experimenting, improving layouts, and learning from real projects, school assignments, and personal practice.
+                        </p>
+                        <p>
+                           What drives me is the process of learning itself. I'm not afraid to try new things, even when I don't fully understand them yet. I value growth, creativity, and adaptability, and I believe progress comes from consistency and willingness to learn. Through this portfolio, I want to show my journey, not perfection.
+                        
+                        <h3 class="skills-title">Skills & Expertise</h3>
+                        <ul class="skills-list">
+                            <li>Skill 1 - HTML & CSS (Web Basics) </li>
+                            <li>Skill 2 - JavaScript (Basic) </li>
+                            <li>Skill 3 - UI Layout & Visual Design </li>
+                            <li>Skill 4 - Graphic Design (Canva & Figma) </li>
+                            <li>Skill 5 - Photo & Video Editing </li>
+                            <li>Skill 6 - Personal Branding & Digital Aesthetics </li>
+                        </ul>
+                    </div>
+                </div>
+                
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects">
+        <div class="section-container">
+            <h2 class="section-title">My Projects</h2>
+            
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="img/eknologi.png">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Moklet Serve</h3>
+                        <p class="project-desc">
+                           Sharing session with SPENTUR, presenting insights and experiences from our project.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="img/Screenshot (293).png">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">My First Website </h3>
+                        <p class="project-desc">
+                            A website showcasing various destinations in Indonesia, highlighting the natural beauty and rich culture of the archipelago.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="img/Screenshot_2.png">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Parents Talk</h3>
+                        <p class="project-desc">
+                            Gaining valuable experience in leadership and strengthening team bonding skills.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+        <div class="section-container">
+            <div class="contact-content">
+                <h2 class="section-title">Get In Touch</h2>
+                
+                <p style="font-size: 1.2rem; color: #5d4037; margin-bottom: 2rem;">
+                    I'd love to hear from you! Whether you have a question, a project idea, or just want to say hello, feel free to reach out.
+                </p>
+                
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <img src="img/gmail.png" alt="Email" class="contact-icon">
+                        gabrielle.wahyufr69@gmail.com
+                    </div>
+                    <div class="contact-item">
+                        <img src="img/phone.png" alt="Email" class="contact-icon">
+                        +62 811 3030 619 
+                    </div>
+                    <div class="contact-item">
+                        <img src="img/map.png" alt="Email" class="contact-icon">
+                         Pasuruan, East Java, Indonesia.
+                    </div>
+                </div>
+                
+                <h3 style="font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-top: 3rem; color: #3e2723;">
+                    Connect With Me
+                </h3>
+                
+                <div class="social-links">
+                    <a href="#" class="social-link" title="LinkedIn">💼</a>
+                    <a href="#" class="social-link" title="GitHub">💻</a>
+                    <a href="#" class="social-link" title="Instagram">📷</a>
+                    <a href="#" class="social-link" title="Twitter">🐦</a>
+                    <a href="#" class="social-link" title="Email">✉️</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CV SECTION -->
+    <section id="cv">
+        <div class="section-container">
+            <h2 class="section-title">Curriculum Vitae</h2>
+            
+            <div class="cv-section">
+                <h3 class="cv-section-title">Work Experience</h3>
+                
+                <div class="cv-item">
+                    <div class="cv-item-title">Job Title 1</div>
+                    <div class="cv-item-subtitle">Company Name • 2022 - Present</div>
+                    <p class="cv-item-desc">
+                        Describe your responsibilities and achievements in this role. What did you accomplish? What skills did you use? What impact did you make?
+                    </p>
+                </div>
+                
+                <div class="cv-item">
+                    <div class="cv-item-title">Job Title 2</div>
+                    <div class="cv-item-subtitle">Company Name • 2020 - 2022</div>
+                    <p class="cv-item-desc">
+                        Another position description. Focus on your impact and contributions. Use specific numbers and results when possible.
+                    </p>
+                </div>
+                
+                <div class="cv-item">
+                    <div class="cv-item-title">Job Title 3</div>
+                    <div class="cv-item-subtitle">Company Name • 2018 - 2020</div>
+                    <p class="cv-item-desc">
+                        Earlier role in your career. Show your progression and growth over time.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="cv-section">
+                <h3 class="cv-section-title">Education</h3>
+                
+                <div class="cv-item">
+                    <div class="cv-item-title">Degree Name</div>
+                    <div class="cv-item-subtitle">University Name • 2014 - 2018</div>
+                    <p class="cv-item-desc">
+                        Your major, GPA, achievements, relevant coursework, honors, or any notable academic accomplishments.
+                    </p>
+                </div>
+                
+                <div class="cv-item">
+                    <div class="cv-item-title">High School / Earlier Education</div>
+                    <div class="cv-item-subtitle">School Name • 2011 - 2014</div>
+                    <p class="cv-item-desc">
+                        Optional: Add earlier education if relevant to your profile.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="cv-section">
+                <h3 class="cv-section-title">Certifications & Awards</h3>
+                
+                <div class="cv-item">
+                    <div class="cv-item-title">Certificate Name</div>
+                    <div class="cv-item-subtitle">Issuing Organization • Year</div>
+                    <p class="cv-item-desc">
+                        Details about the certification. What skills does it validate? Why is it important?
+                    </p>
+                </div>
+                
+                <div class="cv-item">
+                    <div class="cv-item-title">Award Name</div>
+                    <div class="cv-item-subtitle">Organization • Year</div>
+                    <p class="cv-item-desc">
+                        What did you achieve? Why did you receive this recognition? What does it represent?
+                    </p>
+                </div>
+                
+                <div class="cv-item">
+                    <div class="cv-item-title">Another Achievement</div>
+                    <div class="cv-item-subtitle">Organization • Year</div>
+                    <p class="cv-item-desc">
+                        Add as many certifications and awards as you have. They help build credibility!
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // ===== INTERSECTION OBSERVER UNTUK SCROLL ANIMATION =====
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Tambah delay untuk staggered effect
+                    const element = entry.target;
+                    const delay = element.dataset.delay || 0;
+                    
+                    setTimeout(() => {
+                        element.classList.add('visible');
+                    }, delay * 100);
+                    
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observer untuk section titles
+        document.querySelectorAll('.section-title').forEach((el, index) => {
+            observer.observe(el);
+        });
+
+        // Observer untuk about image dan text
+        document.querySelectorAll('.about-image, .about-text').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Observer untuk skills dengan staggered delay
+        document.querySelectorAll('.skills-list li').forEach((el, index) => {
+            el.dataset.delay = index;
+            observer.observe(el);
+        });
+
+        // Observer untuk project cards dengan staggered delay
+        document.querySelectorAll('.project-card').forEach((el, index) => {
+            el.dataset.delay = index * 0.5;
+            observer.observe(el);
+        });
+
+        // Observer untuk contact items dengan staggered delay
+        document.querySelectorAll('.contact-item').forEach((el, index) => {
+            el.dataset.delay = index;
+            observer.observe(el);
+        });
+
+        // Observer untuk social links dengan staggered delay
+        document.querySelectorAll('.social-link').forEach((el, index) => {
+            el.dataset.delay = index;
+            observer.observe(el);
+        });
+
+        // Observer untuk cv sections dan items dengan staggered delay
+        document.querySelectorAll('.cv-section').forEach((el, index) => {
+            observer.observe(el);
+            
+            // Observer untuk cv items dalam section
+            el.querySelectorAll('.cv-item').forEach((item, itemIndex) => {
+                item.dataset.delay = itemIndex;
+                observer.observe(item);
+            });
+        });
+
+        // ===== SMOOTH SCROLL NAVIGATION =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // ===== ACTIVE NAV LINK ON SCROLL =====
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-links a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.style.color = '#5d4037';
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.style.color = '#8d6e63';
+                }
+            });
+        });
+
+        // ===== PARALLAX EFFECT RINGAN =====
+        window.addEventListener('scroll', () => {
+            const scrollY = window.pageYOffset;
+            const homePhoto = document.querySelector('.home-photo');
+            
+            if (homePhoto) {
+                homePhoto.style.transform = `translateY(${scrollY * 0.5}px)`;
+            }
+        });
+    </script>
+</body>
+</html>
