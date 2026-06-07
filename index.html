@@ -7,6 +7,7 @@
     <link rel="shorcut icon"
     href="/img/icon folder.jpg"
     type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
     <style>
         * {
@@ -533,12 +534,14 @@
             align-items: center;
             justify-content: center;
             text-decoration: none;
-            font-size: 2rem;
+            font-size: 1.8rem;
             transition: all 0.3s;
             border: 2px solid transparent;
             opacity: 0;
             transform: scale(0.5);
             transition: all 0.6s ease-out;
+            color: #5d4037;
+            border-radius: 8px;
         }
 
         .social-link.visible {
@@ -601,6 +604,22 @@
             transform: translateX(10px);
         }
 
+        .cv-proof-link {
+            display: inline-block;
+            margin-top: 0.8rem;
+            padding: 0.4rem 1rem;
+            background: #8d6e63;
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            border-radius: 2px;
+            transition: background 0.3s;
+        }
+
+        .cv-proof-link:hover {
+            background: #5d4037;
+        }
+
         .cv-item-title {
             font-family: 'Playfair Display', serif;
             font-size: 1.5rem;
@@ -619,36 +638,310 @@
             line-height: 1.7;
         }
 
-        /* Responsive */
+        /* ============================================
+           RESPONSIVE — TABLET (481px – 1024px)
+           ============================================ */
+        @media (max-width: 1024px) {
+            .about-grid {
+                grid-template-columns: 220px 1fr;
+                gap: 2rem;
+            }
+
+            .projects-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+            }
+
+            .cv-section {
+                padding: 2rem;
+            }
+
+            .cv-item-title {
+                font-size: 1.3rem;
+            }
+        }
+
+        /* ============================================
+           RESPONSIVE — TABLET KECIL (max 768px)
+           ============================================ */
         @media (max-width: 768px) {
+
+            /* Nav: hamburger-style stack */
             .nav {
                 flex-direction: column;
-                padding: 1rem;
+                padding: 1rem 5%;
+                gap: 0.8rem;
+            }
+
+            .logo {
+                font-size: 1.5rem;
             }
 
             .nav-links {
-                gap: 1.5rem;
-                margin-top: 1rem;
+                gap: 1.2rem;
+                flex-wrap: wrap;
+                justify-content: center;
+                margin-top: 0.2rem;
             }
 
+            .nav-links a {
+                font-size: 0.9rem;
+            }
+
+            /* Section padding lebih compact */
+            section {
+                padding: 7rem 5% 3rem;
+                min-height: auto;
+            }
+
+            /* Home */
+            .home-photo {
+                width: 200px;
+                height: 200px;
+                margin: 2rem auto;
+            }
+
+            .home-photo img {
+                width: 200px;
+                height: 200px;
+            }
+
+            .home-description {
+                font-size: 1rem;
+            }
+
+            /* About */
             .about-grid {
                 grid-template-columns: 1fr;
+                gap: 2rem;
             }
 
             .about-image {
                 margin: 0 auto;
+                max-width: 260px;
+                height: 300px;
+            }
+
+            .about-text {
+                font-size: 1rem;
             }
 
             .skills-list {
                 grid-template-columns: 1fr;
             }
 
+            /* Projects */
             .projects-grid {
                 grid-template-columns: 1fr;
+                gap: 2rem;
             }
 
+            .project-image {
+                height: 200px;
+            }
+
+            .project-title {
+                font-size: 1.5rem;
+            }
+
+            /* Contact */
+            .contact-item {
+                font-size: 1rem;
+                padding: 1rem 1.2rem;
+                word-break: break-word;
+            }
+
+            .contact-icon {
+                width: 22px;
+                height: 22px;
+            }
+
+            .social-link {
+                width: 58px;
+                height: 58px;
+                font-size: 1.6rem;
+            }
+
+            /* CV */
+            .cv-section {
+                padding: 1.5rem;
+                margin: 2rem 0;
+            }
+
+            .cv-section-title {
+                font-size: 1.6rem;
+            }
+
+            .cv-item {
+                padding: 1.2rem;
+                margin: 1.5rem 0;
+            }
+
+            .cv-item-title {
+                font-size: 1.2rem;
+            }
+
+            .cv-item-subtitle {
+                font-size: 0.9rem;
+            }
+
+            .cv-item-desc {
+                font-size: 0.95rem;
+            }
+        }
+
+        /* ============================================
+           RESPONSIVE — HP (max 480px)
+           ============================================ */
+        @media (max-width: 480px) {
+
+            /* Nav lebih compact */
+            .nav {
+                padding: 0.8rem 4%;
+            }
+
+            .logo {
+                font-size: 1.3rem;
+            }
+
+            .nav-links {
+                gap: 0.8rem;
+            }
+
+            .nav-links a {
+                font-size: 0.82rem;
+            }
+
+            /* Section */
             section {
-                padding: 6rem 5% 3rem;
+                padding: 6.5rem 4% 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+                margin-bottom: 2rem;
+            }
+
+            /* Home */
+            .home-title {
+                font-size: 2.5rem;
+            }
+
+            .home-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .home-photo {
+                width: 160px;
+                height: 160px;
+                margin: 1.5rem auto;
+            }
+
+            .home-photo img {
+                width: 160px;
+                height: 160px;
+            }
+
+            .home-description {
+                font-size: 0.95rem;
+                line-height: 1.7;
+            }
+
+            /* About */
+            .about-image {
+                max-width: 220px;
+                height: 260px;
+                border-width: 5px;
+            }
+
+            .about-text {
+                font-size: 0.95rem;
+            }
+
+            .skills-title {
+                font-size: 1.4rem;
+            }
+
+            .skills-list li {
+                font-size: 0.9rem;
+                padding: 0.7rem 1rem;
+            }
+
+            /* Projects */
+            .project-image {
+                height: 180px;
+            }
+
+            .project-content {
+                padding: 1.2rem;
+            }
+
+            .project-title {
+                font-size: 1.3rem;
+            }
+
+            .project-desc {
+                font-size: 0.9rem;
+            }
+
+            /* Contact */
+            .contact-item {
+                font-size: 0.9rem;
+                padding: 0.9rem 1rem;
+                text-align: left;
+            }
+
+            .contact-icon {
+                width: 20px;
+                height: 20px;
+                margin-right: 8px;
+            }
+
+            .social-links {
+                gap: 1.2rem;
+                margin-top: 2rem;
+            }
+
+            .social-link {
+                width: 50px;
+                height: 50px;
+                font-size: 1.4rem;
+            }
+
+            /* CV */
+            .cv-section {
+                padding: 1.2rem;
+                margin: 1.5rem 0;
+            }
+
+            .cv-section-title {
+                font-size: 1.4rem;
+                margin-bottom: 1.2rem;
+            }
+
+            .cv-item {
+                padding: 1rem;
+                margin: 1.2rem 0;
+            }
+
+            .cv-item-title {
+                font-size: 1.05rem;
+                line-height: 1.4;
+            }
+
+            .cv-item-subtitle {
+                font-size: 0.85rem;
+                margin-bottom: 0.7rem;
+            }
+
+            .cv-item-desc {
+                font-size: 0.88rem;
+                line-height: 1.6;
+            }
+
+            .cv-proof-link {
+                font-size: 0.82rem;
+                padding: 0.35rem 0.8rem;
             }
         }
 
@@ -792,18 +1085,18 @@
                 </p>
                 
                 <div class="contact-info">
-                    <div class="contact-item">
+                    <a href="mailto:gabrielle.wahyufr69@gmail.com?subject=Hello%20Gabrielle!&body=Hi%20Gabrielle%2C%0A%0ASaya%20tertarik%20untuk%20terhubung%20dengan%20kamu.%0A%0ATerima%20kasih!" target="_blank" class="contact-item" style="text-decoration: none; display: block;">
                         <img src="img/gmail.png" alt="Email" class="contact-icon">
                         gabrielle.wahyufr69@gmail.com
-                    </div>
-                    <div class="contact-item">
-                        <img src="img/phone.png" alt="Email" class="contact-icon">
-                        +62 811 3030 619 
-                    </div>
-                    <div class="contact-item">
-                        <img src="img/map.png" alt="Email" class="contact-icon">
-                         Pasuruan, East Java, Indonesia.
-                    </div>
+                    </a>
+                    <a href="https://wa.me/628113030619?text=Hallo%20Gabrielle!%20Saya%20tertarik%20untuk%20terhubung%20dengan%20kamu.%20Boleh%20kita%20mengobrol%20lebih%20lanjut%3F" target="_blank" class="contact-item" style="text-decoration: none; display: block;">
+                        <img src="img/phone.png" alt="WhatsApp" class="contact-icon">
+                        +62 811 3030 619
+                    </a>
+                    <a href="https://www.google.com/maps/search/Javanet+Penataan+Winongan+Pasuruan" target="_blank" class="contact-item" style="text-decoration: none; display: block;">
+                        <img src="img/map.png" alt="Location" class="contact-icon">
+                        Pasuruan, East Java, Indonesia.
+                    </a>
                 </div>
                 
                 <h3 style="font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-top: 3rem; color: #3e2723;">
@@ -811,11 +1104,18 @@
                 </h3>
                 
                 <div class="social-links">
-                    <a href="#" class="social-link" title="LinkedIn">💼</a>
-                    <a href="#" class="social-link" title="GitHub">💻</a>
-                    <a href="#" class="social-link" title="Instagram">📷</a>
-                    <a href="#" class="social-link" title="Twitter">🐦</a>
-                    <a href="#" class="social-link" title="Email">✉️</a>
+                    <a href="https://x.com/elfryww" class="social-link" title="Twitter/X" target="_blank">
+                        <i class="fa-brands fa-x-twitter"></i>
+                    </a>
+                    <a href="https://www.instagram.com/gbyellewfr/" class="social-link" title="Instagram" target="_blank">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="#" class="social-link" title="TikTok" target="_blank">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </a>
+                    <a href="#" class="social-link" title="LinkedIn" target="_blank">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
                 </div>
             </div>
         </div>
@@ -830,74 +1130,160 @@
                 <h3 class="cv-section-title">Work Experience</h3>
                 
                 <div class="cv-item">
-                    <div class="cv-item-title">Job Title 1</div>
-                    <div class="cv-item-subtitle">Company Name • 2022 - Present</div>
+                    <div class="cv-item-title">Treasurer General — Dewan Penggalang</div>
+                    <div class="cv-item-subtitle">SMP Almaahira IIBS Malang • 2022 – 2024</div>
                     <p class="cv-item-desc">
-                        Describe your responsibilities and achievements in this role. What did you accomplish? What skills did you use? What impact did you make?
+                        Served as General Treasurer for two consecutive years, responsible for managing and overseeing the organization's financial records, budgeting, and fund allocation across all activities and events.
                     </p>
+                    <a href="https://drive.google.com/drive/folders/1sbvXowGSc9L_Cnwt-gk4IL1Otw8_vjpm?usp=sharing" target="_blank" class="cv-proof-link">📎 View Documentation</a>
+                </div>
+
+                <div class="cv-item">
+                    <div class="cv-item-title">Moklet Serve Project — School Outreach</div>
+                    <div class="cv-item-subtitle">SMK Telkom Malang • September 2025</div>
+                    <p class="cv-item-desc">
+                        Took part in a school outreach event aimed at introducing information technology to students at a local school. Played a significant role across multiple stages of the project, including writing the event proposal, serving as Master of Ceremony on the day of the event, designing visual materials, and completing the final project report.
+                    </p>
+                    <a href="YOUR_GDRIVE_LINK_HERE" target="_blank" class="cv-proof-link">📎 View Documentation</a>
                 </div>
                 
                 <div class="cv-item">
-                    <div class="cv-item-title">Job Title 2</div>
-                    <div class="cv-item-subtitle">Company Name • 2020 - 2022</div>
+                    <div class="cv-item-title">Chief Executive — SLC (Student Leadership Class)</div>
+                    <div class="cv-item-subtitle">SMK Telkom Malang • 2025</div>
                     <p class="cv-item-desc">
-                        Another position description. Focus on your impact and contributions. Use specific numbers and results when possible.
+                        Led the execution of a school-level event as Chief Executive, overseeing end-to-end event management including planning, coordination, team delegation, and on-site operations to ensure a smooth and successful event.
                     </p>
+                    <a href="YOUR_GDRIVE_LINK_HERE" target="_blank" class="cv-proof-link">📎 View Documentation</a>
                 </div>
-                
+
                 <div class="cv-item">
-                    <div class="cv-item-title">Job Title 3</div>
-                    <div class="cv-item-subtitle">Company Name • 2018 - 2020</div>
+                    <div class="cv-item-title">Video Editor — Moklet Investigation Project</div>
+                    <div class="cv-item-subtitle">SMK Telkom Malang • 2026</div>
                     <p class="cv-item-desc">
-                        Earlier role in your career. Show your progression and growth over time.
+                        Produced and edited a project documentation video as part of Moklet Investigation, a hands-on learning initiative where students directly engaged with local UMKM to understand real-world business operations. Handled full video editing from raw footage to final output.
                     </p>
+                    <a href="YOUR_GDRIVE_LINK_HERE" target="_blank" class="cv-proof-link">📎 View Documentation</a>
+                </div>
+
+                <div class="cv-item">
+                    <div class="cv-item-title">Vice Treasurer — MPK Adhicakra</div>
+                    <div class="cv-item-subtitle">SMK Telkom Malang • 2026 – Present</div>
+                    <p class="cv-item-desc">
+                        Currently serving as Vice Treasurer of MPK Adhicakra at SMK Telkom Malang, responsible for supporting financial management, assisting in budget planning, and maintaining transparent financial records for the student council's programs and activities.
+                    </p>
+                    <a href="YOUR_GDRIVE_LINK_HERE" target="_blank" class="cv-proof-link">📎 View Documentation</a>
+                </div>
+
+                <div class="cv-item">
+                    <div class="cv-item-title">Master of Ceremony — Sweet Seventeen Event</div>
+                    <div class="cv-item-subtitle">May 2026</div>
+                    <p class="cv-item-desc">
+                        Served as Master of Ceremony for a Sweet Seventeen celebration, demonstrating strong public speaking, stage presence, and the ability to manage event flow and audience engagement in a live setting.
+                    </p>
+                    <a href="YOUR_GDRIVE_LINK_HERE" target="_blank" class="cv-proof-link">📎 View Documentation</a>
                 </div>
             </div>
             
             <div class="cv-section">
                 <h3 class="cv-section-title">Education</h3>
-                
+
                 <div class="cv-item">
-                    <div class="cv-item-title">Degree Name</div>
-                    <div class="cv-item-subtitle">University Name • 2014 - 2018</div>
+                    <div class="cv-item-title">SMK Telkom Malang</div>
+                    <div class="cv-item-subtitle">Vocational High School • 2025 – Present</div>
                     <p class="cv-item-desc">
-                        Your major, GPA, achievements, relevant coursework, honors, or any notable academic accomplishments.
+                        Currently enrolled at SMK Telkom Malang, focusing on information technology. Actively involved in various school programs, organizations, and project-based activities that develop both technical and leadership skills.
+                    </p>
+                </div>
+
+                <div class="cv-item">
+                    <div class="cv-item-title">SMP Almaahira IIBS Malang</div>
+                    <div class="cv-item-subtitle">Junior High School • 2022 – 2025</div>
+                    <p class="cv-item-desc">
+                        Completed junior high school at SMP Almaahira IIBS Malang. Actively contributed to student organizations, including serving as General Treasurer of Dewan Penggalang for two consecutive years.
                     </p>
                 </div>
                 
                 <div class="cv-item">
-                    <div class="cv-item-title">High School / Earlier Education</div>
-                    <div class="cv-item-subtitle">School Name • 2011 - 2014</div>
+                    <div class="cv-item-title">SDN Winongan Lor 1</div>
+                    <div class="cv-item-subtitle">Elementary School • 2016 – 2022</div>
                     <p class="cv-item-desc">
-                        Optional: Add earlier education if relevant to your profile.
+                        Completed elementary education at SDN Winongan Lor 1, Pasuruan, East Java.
                     </p>
                 </div>
             </div>
             
             <div class="cv-section">
                 <h3 class="cv-section-title">Certifications & Awards</h3>
-                
+
                 <div class="cv-item">
-                    <div class="cv-item-title">Certificate Name</div>
-                    <div class="cv-item-subtitle">Issuing Organization • Year</div>
+                    <div class="cv-item-title">🥇 Gold Medal — Informatics</div>
+                    <div class="cv-item-subtitle">Olimpiade Sains Siswa Nasional (OSSAN) • 2024</div>
                     <p class="cv-item-desc">
-                        Details about the certification. What skills does it validate? Why is it important?
+                        Awarded gold medal in the Informatics category at the National Student Science Olympiad (OSSAN) 2024, demonstrating strong computational thinking and problem-solving skills.
                     </p>
                 </div>
-                
+
                 <div class="cv-item">
-                    <div class="cv-item-title">Award Name</div>
-                    <div class="cv-item-subtitle">Organization • Year</div>
+                    <div class="cv-item-title">🥇 Gold Medal — Civic Education (PKn)</div>
+                    <div class="cv-item-subtitle">Diponegoro Academic Excellence Olympiad • 2023</div>
                     <p class="cv-item-desc">
-                        What did you achieve? Why did you receive this recognition? What does it represent?
+                        Achieved gold medal in the Civic Education category at the Diponegoro Academic Excellence Olympiad 2023.
                     </p>
                 </div>
-                
+
                 <div class="cv-item">
-                    <div class="cv-item-title">Another Achievement</div>
-                    <div class="cv-item-subtitle">Organization • Year</div>
+                    <div class="cv-item-title">🥈 Silver Medal — English</div>
+                    <div class="cv-item-subtitle">Olimpiade Sains Siswa Nasional (OSSAN) • 2024</div>
                     <p class="cv-item-desc">
-                        Add as many certifications and awards as you have. They help build credibility!
+                        Awarded silver medal in the English category at the National Student Science Olympiad (OSSAN) 2024, reflecting strong English language proficiency in an academic competition setting.
+                    </p>
+                </div>
+
+                <div class="cv-item">
+                    <div class="cv-item-title">🥈 Silver Medal — Informatics</div>
+                    <div class="cv-item-subtitle">Indonesian Advance Science Competition • 2024</div>
+                    <p class="cv-item-desc">
+                        Awarded silver medal in the Informatics category at the Indonesian Advance Science Competition 2024.
+                    </p>
+                </div>
+
+                <div class="cv-item">
+                    <div class="cv-item-title">🥈 Silver Medal — Mathematics</div>
+                    <div class="cv-item-subtitle">Indonesian Advance Science Competition • 2024</div>
+                    <p class="cv-item-desc">
+                        Awarded silver medal in the Mathematics category at the Indonesian Advance Science Competition 2024.
+                    </p>
+                </div>
+
+                <div class="cv-item">
+                    <div class="cv-item-title">🥈 Silver Medal — Social Science (IPS)</div>
+                    <div class="cv-item-subtitle">Indonesian Advance Science Competition • 2024</div>
+                    <p class="cv-item-desc">
+                        Awarded silver medal in the Social Science category at the Indonesian Advance Science Competition 2024.
+                    </p>
+                </div>
+
+                <div class="cv-item">
+                    <div class="cv-item-title">✈️ Student Exchange — Malaysia</div>
+                    <div class="cv-item-subtitle">International Islamic School Malaysia (IISM) • October 2022</div>
+                    <p class="cv-item-desc">
+                        Participated in the Al Maahira IIBS Student Exchange Program to International Islamic School Malaysia (IISM), gaining cross-cultural exposure and international academic experience.
+                    </p>
+                </div>
+
+                <div class="cv-item">
+                    <div class="cv-item-title">✈️ Student Exchange — Singapore</div>
+                    <div class="cv-item-subtitle">Sekolah Indonesia Singapura • October 2022</div>
+                    <p class="cv-item-desc">
+                        Participated in the Al Maahira IIBS Student Exchange Program to Sekolah Indonesia Singapura, representing the school in an international educational exchange setting.
+                    </p>
+                </div>
+
+                <div class="cv-item">
+                    <div class="cv-item-title">📱 Webinar — Basic Mobile Pentesting</div>
+                    <div class="cv-item-subtitle">ID-Networks • January 27, 2026</div>
+                    <p class="cv-item-desc">
+                        Attended a webinar on basic mobile penetration testing hosted by ID-Networks, building foundational knowledge in mobile cybersecurity concepts and ethical hacking practices.
                     </p>
                 </div>
             </div>
